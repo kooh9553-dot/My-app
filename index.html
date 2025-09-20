@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة الروايات العالمية</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-book-open"></i>
+                    <h1>مكتبة الروايات العالمية</h1>
+                </div>
+                <div class="header-controls">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="music-toggle" id="musicToggle">
+                        <i class="fas fa-music"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search and Filter Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="ابحث عن رواية، مؤلف، أو نوع أدبي...">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">الكل</button>
+                    <button class="filter-btn" data-filter="رعب">رعب</button>
+                    <button class="filter-btn" data-filter="رومانسي">رومانسي</button>
+                    <button class="filter-btn" data-filter="دراما">دراما</button>
+                    <button class="filter-btn" data-filter="خيال علمي">خيال علمي</button>
+                    <button class="filter-btn" data-filter="كلاسيكي">كلاسيكي</button>
+                    <button class="filter-btn" data-filter="فلسفي">فلسفي</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Novels Grid -->
+            <div class="novels-grid" id="novelsGrid">
+                <!-- Novel cards will be dynamically generated here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Novel Modal -->
+    <div class="modal" id="novelModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle"></h2>
+                <button class="close-btn" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="novel-info">
+                    <p><strong>المؤلف:</strong> <span id="modalAuthor"></span></p>
+                    <p><strong>النوع:</strong> <span id="modalGenre"></span></p>
+                </div>
+                <div class="action-buttons">
+                    <button class="action-btn read-btn" id="readBtn">
+                        <i class="fas fa-book-reader"></i>
+                        قراءة
+                    </button>
+                    <button class="action-btn listen-btn" id="listenBtn">
+                        <i class="fas fa-headphones"></i>
+                        استماع
+                    </button>
+                    <button class="action-btn bookmark-btn" id="bookmarkBtn">
+                        <i class="fas fa-bookmark"></i>
+                        إضافة للمفضلة
+                    </button>
+                    <button class="action-btn download-btn" id="downloadBtn">
+                        <i class="fas fa-download"></i>
+                        تحميل
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reading Modal -->
+    <div class="modal reading-modal" id="readingModal">
+        <div class="reading-content">
+            <div class="reading-header">
+                <h3 id="readingTitle"></h3>
+                <div class="reading-controls">
+                    <button class="reading-control-btn" id="fontSizeBtn">
+                        <i class="fas fa-text-height"></i>
+                    </button>
+                    <button class="reading-control-btn" id="bookmarkPageBtn">
+                        <i class="fas fa-bookmark"></i>
+                    </button>
+                    <button class="close-reading-btn" id="closeReading">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="reading-body">
+                <iframe id="readingFrame" src="" frameborder="0"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Player -->
+    <div class="audio-player" id="audioPlayer">
+        <div class="player-content">
+            <div class="player-info">
+                <h4 id="playerTitle"></h4>
+                <p id="playerAuthor"></p>
+            </div>
+            <div class="player-controls">
+                <button class="player-btn" id="prevBtn">
+                    <i class="fas fa-step-backward"></i>
+                </button>
+                <button class="player-btn play-pause-btn" id="playPauseBtn">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button class="player-btn" id="nextBtn">
+                    <i class="fas fa-step-forward"></i>
+                </button>
+            </div>
+            <div class="player-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="time-info">
+                    <span id="currentTime">00:00</span>
+                    <span id="totalTime">00:00</span>
+                </div>
+            </div>
+            <div class="player-volume">
+                <i class="fas fa-volume-up"></i>
+                <input type="range" id="volumeSlider" min="0" max="100" value="50">
+            </div>
+            <button class="close-player-btn" id="closePlayer">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <audio id="audioElement" preload="metadata"></audio>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="backgroundMusic" loop>
+        <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+    </audio>
+
+    <!-- Contact Info -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="contact-info">
+                    <h3>للتواصل مع المطور</h3>
+                    <p><i class="fas fa-envelope"></i> Kengdragon754@gmail.com</p>
+                </div>
+                <div class="footer-links">
+                    <p>&copy; 2024 مكتبة الروايات العالمية. جميع الحقوق محفوظة.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="novels-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
